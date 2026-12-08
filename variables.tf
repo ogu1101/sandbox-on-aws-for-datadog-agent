@@ -10,10 +10,6 @@ variable "creator" {
   description = "creator"
 }
 
-variable "global_ip_address" {
-  description = "global ip address"
-}
-
 variable "linux_instance_type" {
   description = "linux instance type"
 }

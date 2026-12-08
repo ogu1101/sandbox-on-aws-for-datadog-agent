@@ -1,7 +1,6 @@
 region                = "ap-northeast-1"
 team                  = "tse"
 creator               = "shuhei.ogura@datadoghq.com"
-global_ip_address     = "121.115.58.95/32"
 linux_instance_type   = "t3.large"
 windows_instance_type = "t3.large"
 key_pair_name         = ""

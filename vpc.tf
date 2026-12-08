@@ -6,6 +6,11 @@ resource "aws_vpc" "main" {
 
 # Subnets
 
+resource "aws_subnet" "public" {
+  vpc_id     = aws_vpc.main.id
+  cidr_block = "10.0.0.0/24"
+}
+
 resource "aws_subnet" "linux" {
   vpc_id     = aws_vpc.main.id
   cidr_block = "10.0.1.0/24"
@@ -20,16 +25,8 @@ resource "aws_subnet" "windows" {
 
 resource "aws_security_group" "linux" {
   name        = "${var.creator}-linux"
-  description = "Allow SSH inbound traffic and all outbound traffic"
+  description = "Allow all outbound traffic"
   vpc_id      = aws_vpc.main.id
-}
-
-resource "aws_vpc_security_group_ingress_rule" "linux" {
-  security_group_id = aws_security_group.linux.id
-  cidr_ipv4         = var.global_ip_address
-  from_port         = 22
-  ip_protocol       = "tcp"
-  to_port           = 22
 }
 
 resource "aws_vpc_security_group_egress_rule" "linux" {
@@ -40,16 +37,8 @@ resource "aws_vpc_security_group_egress_rule" "linux" {
 
 resource "aws_security_group" "windows" {
   name        = "${var.creator}-windows"
-  description = "Allow RDP inbound traffic and all outbound traffic"
+  description = "Allow all outbound traffic"
   vpc_id      = aws_vpc.main.id
-}
-
-resource "aws_vpc_security_group_ingress_rule" "windows" {
-  security_group_id = aws_security_group.windows.id
-  cidr_ipv4         = var.global_ip_address
-  from_port         = 3389
-  ip_protocol       = "tcp"
-  to_port           = 3389
 }
 
 resource "aws_vpc_security_group_egress_rule" "windows" {
@@ -64,21 +53,26 @@ resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
 }
 
-# EIPs
+# EIP
 
-resource "aws_eip" "linux" {
-  instance = aws_instance.linux.id
+resource "aws_eip" "nat" {
   domain   = "vpc"
 }
 
-resource "aws_eip" "windows" {
-  instance = aws_instance.windows.id
-  domain   = "vpc"
+# NAT Gateway
+
+resource "aws_nat_gateway" "main" {
+  allocation_id = aws_eip.nat.id
+  subnet_id     = aws_subnet.public.id
+
+  # To ensure proper ordering, it is recommended to add an explicit dependency
+  # on the Internet Gateway for the VPC.
+  depends_on = [aws_internet_gateway.main]
 }
 
 # Route Tables
 
-resource "aws_route_table" "ec2" {
+resource "aws_route_table" "public" {
   vpc_id = aws_vpc.main.id
 
   route {
@@ -87,12 +81,26 @@ resource "aws_route_table" "ec2" {
   }
 }
 
+resource "aws_route_table_association" "public" {
+  subnet_id      = aws_subnet.public.id
+  route_table_id = aws_route_table.public.id
+}
+
+resource "aws_route_table" "private" {
+  vpc_id = aws_vpc.main.id
+
+  route {
+    cidr_block = "0.0.0.0/0"
+    nat_gateway_id = aws_nat_gateway.main.id
+  }
+}
+
 resource "aws_route_table_association" "linux" {
   subnet_id      = aws_subnet.linux.id
-  route_table_id = aws_route_table.ec2.id
+  route_table_id = aws_route_table.private.id
 }
 
 resource "aws_route_table_association" "windows" {
   subnet_id      = aws_subnet.windows.id
-  route_table_id = aws_route_table.ec2.id
+  route_table_id = aws_route_table.private.id
 }

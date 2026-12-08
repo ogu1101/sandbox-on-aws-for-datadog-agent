@@ -3,7 +3,7 @@ data "aws_ami" "linux" {
 
   filter {
     name   = "name"
-    values = ["RHEL_HA-10.0.0_HVM-*-x86_64-0-Hourly2-GP3"]
+    values = ["al2023-ami-2023.*-kernel-*-x86_64"]
   }
 
   filter {
@@ -11,7 +11,7 @@ data "aws_ami" "linux" {
     values = ["hvm"]
   }
 
-  owners = ["309956199498"] # Canonical
+  owners = ["137112412989"] # Canonical
 }
 
 resource "aws_instance" "linux" {
@@ -37,6 +37,11 @@ resource "aws_instance" "linux" {
     DD_APM_INSTRUMENTATION_LIBRARIES=java:1,python:3,js:5,php:1,dotnet:3 \
     bash -c "$(curl -L https://install.datadoghq.com/scripts/install_script_agent7.sh)"
   EOF
+
+  depends_on = [
+  aws_nat_gateway.main,
+  aws_route_table_association.linux,
+  ]
 }
 
 data "aws_ami" "windows" {
@@ -76,4 +81,9 @@ resource "aws_instance" "windows" {
     </powershell>
   EOF
   )
+
+  depends_on = [
+  aws_nat_gateway.main,
+  aws_route_table_association.windows,
+  ]
 }
