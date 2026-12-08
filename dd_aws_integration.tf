@@ -20,7 +20,7 @@ data "datadog_integration_aws_iam_permissions" "datadog_permissions" {}
 locals {
   all_permissions = data.datadog_integration_aws_iam_permissions.datadog_permissions.iam_permissions
 
-  max_policy_size = 6144
+  max_policy_size   = 6144
   target_chunk_size = 5900
 
   permission_sizes = [

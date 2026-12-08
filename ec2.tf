@@ -20,8 +20,9 @@ resource "aws_instance" "linux" {
   key_name               = var.key_pair_name
   subnet_id              = aws_subnet.linux.id
   vpc_security_group_ids = [aws_security_group.linux.id]
+  iam_instance_profile   = aws_iam_instance_profile.ec2.name
 
-  user_data =  <<-EOF
+  user_data = <<-EOF
     #!/bin/bash
 
     DD_API_KEY=${var.dd_api_key} \
@@ -39,8 +40,8 @@ resource "aws_instance" "linux" {
   EOF
 
   depends_on = [
-  aws_nat_gateway.main,
-  aws_route_table_association.linux,
+    aws_nat_gateway.main,
+    aws_route_table_association.linux,
   ]
 }
 
@@ -66,6 +67,7 @@ resource "aws_instance" "windows" {
   key_name               = var.key_pair_name
   subnet_id              = aws_subnet.windows.id
   vpc_security_group_ids = [aws_security_group.windows.id]
+  iam_instance_profile   = aws_iam_instance_profile.ec2.name
 
   user_data_base64 = base64encode(<<-EOF
     <powershell>
@@ -83,7 +85,7 @@ resource "aws_instance" "windows" {
   )
 
   depends_on = [
-  aws_nat_gateway.main,
-  aws_route_table_association.windows,
+    aws_nat_gateway.main,
+    aws_route_table_association.windows,
   ]
 }
