@@ -41,4 +41,4 @@
 # 動作確認
 
 - こちらの [AWS ドキュメント](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/connect-with-systems-manager-session-manager.html)を参考に、Linux インスタンスに SSM Session Manager で接続してください。
-- こちらの [AWS ドキュメント](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/connect-rdp.html)を参考に、Windows インスタンスに Fleet Manager で接続してください。
+- こちらの [AWS ドキュメント](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/connect-rdp-fleet-manager.html)を参考に、Windows インスタンスに Fleet Manager で接続してください。
