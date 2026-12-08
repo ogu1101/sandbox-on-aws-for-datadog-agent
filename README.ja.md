@@ -18,7 +18,6 @@
 ## terraform.tfvars ファイルの修正
 
 - `creator` にご自身の名前を設定してください。
-- こちらの[サイト](https://www.cman.jp/network/support/go_access.cgi)でグローバル IP アドレスを確認し、`your_global_ip_address` に設定してください。
 - 事前に [EC2 のキーペアを作成](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/create-key-pairs.html)し、`key_pair_name` にそのキーペア名を設定してください。
 - `dd_api_key` に Datadog の API キーを設定してください。
 - `dd_app_key` に Datadog の Application キーを設定してください。
@@ -41,5 +40,5 @@
 
 # 動作確認
 
-- こちらの [AWS ドキュメント](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html)を参考に、Linux インスタンスに SSH で接続してください。
-- こちらの [AWS ドキュメント](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/connect-rdp.html)を参考に、Windows インスタンスに RDP で接続してください。
+- こちらの [AWS ドキュメント](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/connect-with-systems-manager-session-manager.html)を参考に、Linux インスタンスに SSM Session Manager で接続してください。
+- こちらの [AWS ドキュメント](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/connect-rdp.html)を参考に、Windows インスタンスに Fleet Manager で接続してください。

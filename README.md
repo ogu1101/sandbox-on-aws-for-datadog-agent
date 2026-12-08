@@ -64,7 +64,6 @@ Edit `terraform.tfvars` and fill in the following values:
 | Variable | Description |
 |----------|-------------|
 | `creator` | Your name. |
-| `your_global_ip_address` | Your global IP address. You can look it up [here](https://www.cman.jp/network/support/go_access.cgi). |
 | `key_pair_name` | Name of a pre-created [EC2 key pair](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html). |
 | `dd_api_key` | Your Datadog API key. |
 | `dd_app_key` | Your Datadog application key. |
@@ -100,8 +99,8 @@ Terraform will provision all AWS resources and automatically configure the Datad
 
 After the deployment completes:
 
-- Linux — [Connect via SSH: AWS guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html)
-- Windows — [Connect via RDP: AWS guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-rdp.html)
+- Linux — [Connect via SSM Session Manager: AWS guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-systems-manager-session-manager.html)
+- Windows — [Connect via Fleet Manager: AWS guide](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/connect-rdp-fleet-manager.html)
 
 The Datadog Agent should be running and metrics should appear in your Datadog dashboard shortly after deployment.
 
