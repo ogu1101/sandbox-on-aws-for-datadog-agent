@@ -7,7 +7,7 @@
 
 > Automatically deploy Linux and Windows EC2 instances on AWS with the Datadog Agent pre-installed and the AWS–Datadog integration configured — all via a single `terraform apply`.
 
-![architecture.png](architecture.drawio.png)
+![architecture.png](architecture.png)
 
 ---
 

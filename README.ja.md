@@ -6,7 +6,7 @@
 
 また、自動で Datadog の AWS インテグレーションがセットアップされます。
 
-![architecture.png](architecture.drawio.png)
+![architecture.png](architecture.png)
 
 # 前提条件
 
